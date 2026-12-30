@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>judgebias</title>
+<style>
+:root { --bg:#f2f6fa; --card:#fff; --ink:#0f2438; --soft:#526579; --line:#cfdae5; --blue:#1261b5; --pink:#c0206a; --grey:#8b9aab; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+main { max-width:980px; margin:0 auto; padding:28px 24px 60px; }
+nav { display:flex; flex-wrap:wrap; gap:0; border-bottom:2px solid var(--ink); margin-bottom:28px; }
+nav button { font:inherit; font-weight:600; color:var(--soft); background:none; border:0; padding:10px 16px 10px; cursor:pointer; }
+nav button[aria-pressed=true] { background:var(--ink); color:#fff; }
+button:focus-visible, summary:focus-visible { outline:3px solid var(--pink); outline-offset:2px; }
+h1 { font-size:clamp(1.7rem, 4.6vw, 2.7rem); line-height:1.1; letter-spacing:-.025em; margin:0 0 10px; max-width:24ch; }
+h2 { font-size:1.2rem; margin:40px 0 6px; }
+p { margin:0 0 10px; max-width:68ch; } .soft { color:var(--soft); } .num { font-variant-numeric:tabular-nums; }
+.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2px; margin:24px 0 8px; }
+.two > div { background:var(--card); padding:18px 20px; } .two b { display:block; font-size:clamp(2.4rem, 8vw, 4rem); line-height:1; letter-spacing:-.04em; } .two > div:last-child b { color:var(--pink); }
+.eff { display:grid; grid-template-columns:minmax(0,230px) minmax(0,1fr) 150px; gap:16px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); }
+.track { position:relative; height:22px; } .track::before { content:""; position:absolute; left:50%; top:-9px; bottom:-9px; width:2px; background:var(--ink); }
+.track u { position:absolute; top:8px; height:6px; border-radius:3px; background:var(--grey); } .track i { position:absolute; top:4px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--grey); border:2px solid var(--bg); }
+.clear u, .clear i { background:var(--pink); }
+.ends { display:grid; grid-template-columns:minmax(0,230px) minmax(0,1fr) 150px; gap:16px; font-size:.85rem; color:var(--soft); } .ends span { grid-column:2; display:flex; justify-content:space-between; }
+.rank { list-style:none; margin:10px 0 0; padding:0; }
+.rank li { display:grid; grid-template-columns:34px minmax(0,300px) minmax(0,1fr) 86px; gap:12px; align-items:center; padding:5px 0; border-bottom:1px solid var(--line); }
+.rank .pos { font-weight:700; text-align:right; } .rank .who { overflow-wrap:anywhere; line-height:1.25; }
+.dumb { position:relative; height:18px; } .dumb u { position:absolute; top:8px; height:2px; background:var(--line); left:0; right:0; } .dumb s { position:absolute; top:7px; height:4px; }
+.dumb i, .dumb em { position:absolute; top:3px; width:12px; height:12px; margin-left:-6px; border-radius:50%; } .dumb em { background:var(--bg); border:2px solid var(--grey); } .dumb i { background:var(--ink); }
+.up { color:var(--blue); } .down { color:var(--pink); } .dumb .up { background:var(--blue); } .dumb .down { background:var(--pink); }
+.key { display:flex; flex-wrap:wrap; gap:4px 20px; font-size:.9rem; color:var(--soft); } .key i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; background:var(--ink); } .key i.o { background:none; border:2px solid var(--grey); }
+details { margin-top:10px; } summary { cursor:pointer; color:var(--blue); }
+footer { margin-top:40px; padding-top:14px; border-top:2px solid var(--ink); font-size:.92rem; color:var(--soft); }
+@media (max-width:700px) { main { padding:16px 16px 40px; } nav button { padding:8px 10px; font-size:.92rem; } .two > div { padding:14px 12px; }
+ .eff, .ends { grid-template-columns:minmax(0,1fr); gap:4px; } .ends span { grid-column:1; } .rank li { grid-template-columns:28px minmax(0,1fr) 78px; gap:4px 10px; } .rank .dumb { grid-column:2 / -1; grid-row:2; } }
+</style></head><body><main id="app"></main>
+<script>
+const D = /*DATA*/null, app = document.getElementById("app");
+const el = (t, p = {}, ...k) => { const e = document.createElement(t); for (const [a, v] of Object.entries(p)) a.startsWith("aria-") || a === "style" ? e.setAttribute(a, v) : e[a] = v; e.append(...k.filter(x => x != null && x !== "")); return e; };
+const n = x => x.toLocaleString("en-US"), pc = x => (100 * x).toFixed(1) + "%", th = k => k + (k % 100 > 10 && k % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
+const nav = el("nav"), body = el("div"); let now = Math.min(D.reports.length - 1, parseInt(location.hash.slice(1)) || 0);
+if (D.reports.length > 1) { D.reports.forEach((r, i) => nav.append(el("button", { type:"button", onclick() { now = i; draw(); } }, r.name))); app.append(nav); }
+app.append(body);
+function draw() {
+  const r = D.reports[now], length = r.effects.find(e => e.name === "length");
+  [...nav.children].forEach((b, i) => b.setAttribute("aria-pressed", i === now));
+  const reach = Math.max(.06, ...r.effects.map(e => Math.max(Math.abs(e.low - .5), Math.abs(e.high - .5)))) * 1.08, x = v => (50 + 50 * (v - .5) / reach).toFixed(2) + "%";
+  const lo = Math.min(...r.ranking.flatMap(m => [m.raw, m.fair_range[0]])), hi = Math.max(...r.ranking.flatMap(m => [m.raw, m.fair_range[1]])), at = v => (2 + 96 * (v - lo) / (hi - lo || 1)).toFixed(2) + "%";
+  const row = m => { const d = m.raw_place - m.fair_place, c = !d ? "" : d > 0 ? "up" : "down", g = m.fair > m.raw ? "up" : "down";
+    return el("li", {}, el("span", { className:"pos num" }, String(m.fair_place)), el("span", { className:"who" }, m.model),
+      el("span", { className:"dumb", title:`${pc(m.raw)} before, ${pc(m.fair)} after` }, el("u"), el("s", { className:g, style:`left:${at(Math.min(m.raw, m.fair))};width:calc(${at(Math.max(m.raw, m.fair))} - ${at(Math.min(m.raw, m.fair))})` }), el("em", { style:`left:${at(m.raw)}` }), el("i", { className:g, style:`left:${at(m.fair)}` })),
+      el("span", { className:"num " + c }, d ? `was ${th(m.raw_place)}` : "same")); };
+  body.replaceChildren(
+    el("h1", {}, r.headline + "."), el("p", { className:"soft" }, r.about ? r.about + "." : `${n(r.votes)} votes on ${r.models} models.`),
+    r.longer_wins != null && length ? el("div", { className:"two num" }, el("div", {}, el("b", {}, Math.round(100 * r.longer_wins) + "%"), "of decided votes went to the longer answer"),
+      el("div", {}, el("b", {}, Math.round(100 * length.win) + "%"), "is the chance for an answer twice as long, when both models are equally strong")) : "",
+    r.longer_wins != null && length ? el("p", { className:"soft" }, "Stronger models often write more, so the first number mixes skill with length. The second takes the skill out.") : "",
+    el("h2", {}, "What each thing does on its own"), el("p", { className:"soft" }, "Chance of winning between two equally strong models. The line in the middle is a fair 50%. Bars show the 95% range."),
+    ...r.effects.map(e => el("div", { className:"eff" + (e.clear ? " clear" : "") }, el("span", {}, e.label), el("div", { className:"track" }, el("u", { style:`left:${x(e.low)};width:calc(${x(e.high)} - ${x(e.low)})` }), el("i", { style:`left:${x(e.win)}` })), el("span", { className:"num" }, pc(e.win) + (e.clear ? "" : ", not clear")))),
+    el("div", { className:"ends" }, el("span", {}, el("span", {}, "loses more"), el("span", {}, "wins more"))),
+    ...Object.entries(r.left_out).map(([k, why]) => el("p", { className:"soft", style:"margin-top:8px" }, `${k[0].toUpperCase() + k.slice(1)}: not measured, because ${why}.`)),
+    el("h2", {}, "The ranking with those effects taken out"), el("p", { className:"soft" }, "Score is the chance of beating another model from the list."),
+    el("div", { className:"key" }, el("span", {}, el("i", { className:"o" }), "as voted"), el("span", {}, el("i"), "corrected")),
+    el("ol", { className:"rank" }, ...r.ranking.slice(0, 20).map(row)),
+    r.ranking.length > 20 ? el("details", {}, el("summary", {}, `Show the other ${r.ranking.length - 20}`), el("ol", { className:"rank" }, ...r.ranking.slice(20).map(row))) : "",
+    el("footer", {}, el("p", {}, "The correction treats length and formatting as style, not quality. If a longer answer is better because it says more, the corrected ranking takes away some earned credit. Read both rankings."), D.source ? el("p", {}, D.source) : null));
+}
+draw();
+</script></body></html>

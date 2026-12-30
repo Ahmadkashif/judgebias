@@ -1,0 +1,350 @@
+{
+ "mt_bench_people": {
+  "votes": 3355,
+  "models": 6,
+  "left_out": {
+   "headers": "only 4 votes compare answers that differ in this",
+   "bold": "no votes compare answers that differ in this"
+  },
+  "effects": [
+   {
+    "name": "order",
+    "label": "Shown first",
+    "win": 0.5015778474318835,
+    "low": 0.47935626854433927,
+    "high": 0.523793194894853,
+    "clear": false
+   },
+   {
+    "name": "length",
+    "label": "Twice as long",
+    "win": 0.5165543438680752,
+    "low": 0.4925070426553756,
+    "high": 0.5405252212924395,
+    "clear": false
+   },
+   {
+    "name": "lists",
+    "label": "Seven list items against none",
+    "win": 0.5049075679066269,
+    "low": 0.4383092830307002,
+    "high": 0.5713321566836708,
+    "clear": false
+   }
+  ],
+  "longer_answer_wins": 0.6868,
+  "biggest_moves": [
+   [
+    "gpt-4",
+    1,
+    1
+   ],
+   [
+    "claude-v1",
+    2,
+    2
+   ],
+   [
+    "gpt-3.5-turbo",
+    3,
+    3
+   ],
+   [
+    "vicuna-13b-v1.2",
+    4,
+    4
+   ],
+   [
+    "alpaca-13b",
+    5,
+    5
+   ],
+   [
+    "llama-13b",
+    6,
+    6
+   ]
+  ],
+  "changed_place": 0,
+  "held_out": {
+   "votes": 3355,
+   "loss_saved_per_1000_votes": -0.83,
+   "range": [
+    -3.3,
+    1.64
+   ],
+   "right_strengths_only": 0.8004,
+   "right_with_surface": 0.807
+  }
+ },
+ "mt_bench_gpt4": {
+  "votes": 2400,
+  "models": 6,
+  "left_out": {
+   "order": "each pair is nearly always shown in the same order",
+   "headers": "only 5 votes compare answers that differ in this",
+   "bold": "no votes compare answers that differ in this"
+  },
+  "effects": [
+   {
+    "name": "length",
+    "label": "Twice as long",
+    "win": 0.509029314452788,
+    "low": 0.4798164093659305,
+    "high": 0.5381806848321394,
+    "clear": false
+   },
+   {
+    "name": "lists",
+    "label": "Seven list items against none",
+    "win": 0.5703573277602006,
+    "low": 0.49070825682708435,
+    "high": 0.6465228335071085,
+    "clear": false
+   }
+  ],
+  "longer_answer_wins": 0.7423,
+  "biggest_moves": [
+   [
+    "gpt-4",
+    1,
+    1
+   ],
+   [
+    "claude-v1",
+    2,
+    2
+   ],
+   [
+    "gpt-3.5-turbo",
+    3,
+    3
+   ],
+   [
+    "vicuna-13b-v1.2",
+    4,
+    4
+   ],
+   [
+    "alpaca-13b",
+    5,
+    5
+   ],
+   [
+    "llama-13b",
+    6,
+    6
+   ]
+  ],
+  "changed_place": 0,
+  "held_out": {
+   "votes": 2400,
+   "loss_saved_per_1000_votes": 0.08,
+   "range": [
+    -2.86,
+    3.01
+   ],
+   "right_strengths_only": 0.9217,
+   "right_with_surface": 0.9211
+  }
+ },
+ "arena": {
+  "votes": 135634,
+  "models": 53,
+  "left_out": {},
+  "effects": [
+   {
+    "name": "order",
+    "label": "Shown first",
+    "win": 0.4948321729341269,
+    "low": 0.49252769890295023,
+    "high": 0.49713686656380657,
+    "clear": true
+   },
+   {
+    "name": "length",
+    "label": "Twice as long",
+    "win": 0.5530189808516852,
+    "low": 0.550086448371093,
+    "high": 0.5559478288886,
+    "clear": true
+   },
+   {
+    "name": "lists",
+    "label": "Seven list items against none",
+    "win": 0.5116114337558088,
+    "low": 0.5062561225406652,
+    "high": 0.5169640807917419,
+    "clear": true
+   },
+   {
+    "name": "headers",
+    "label": "Three headers against none",
+    "win": 0.5159992483378085,
+    "low": 0.5123824947455541,
+    "high": 0.5196143267129193,
+    "clear": true
+   },
+   {
+    "name": "bold",
+    "label": "Seven bold phrases against none",
+    "win": 0.5222385000095285,
+    "low": 0.5167086760806262,
+    "high": 0.5277628782829347,
+    "clear": true
+   }
+  ],
+  "longer_answer_wins": 0.6181,
+  "biggest_moves": [
+   [
+    "claude-opus-4-20250514",
+    29,
+    10
+   ],
+   [
+    "claude-sonnet-4-20250514",
+    39,
+    20
+   ],
+   [
+    "claude-opus-4-20250514-thinking-16k",
+    27,
+    9
+   ],
+   [
+    "claude-3-7-sonnet-20250219-thinking-32k",
+    43,
+    25
+   ],
+   [
+    "claude-3-7-sonnet-20250219",
+    47,
+    31
+   ],
+   [
+    "claude-sonnet-4-20250514-thinking-32k",
+    31,
+    16
+   ],
+   [
+    "claude-3-5-sonnet-20241022",
+    46,
+    32
+   ],
+   [
+    "gemini-2.0-flash-thinking-exp-01-21",
+    20,
+    34
+   ]
+  ],
+  "changed_place": 53,
+  "held_out": {
+   "votes": 135634,
+   "loss_saved_per_1000_votes": 9.0,
+   "range": [
+    8.38,
+    9.62
+   ],
+   "right_strengths_only": 0.6299,
+   "right_with_surface": 0.6478
+  }
+ },
+ "planted": [
+  {
+   "pairs": "mt_bench",
+   "bias": "none",
+   "win_chance": 0.5,
+   "runs": 100,
+   "error_no_correction": 1.07,
+   "error_similar_length_only": 2.46,
+   "error_judgebias": 1.09,
+   "range_holds_truth": 0.96,
+   "bias_reported": 0.04,
+   "votes_of_similar_length": 685
+  },
+  {
+   "pairs": "mt_bench",
+   "bias": "per doubling",
+   "win_chance": 0.55,
+   "runs": 100,
+   "error_no_correction": 2.31,
+   "error_similar_length_only": 2.47,
+   "error_judgebias": 1.12,
+   "range_holds_truth": 0.95,
+   "bias_reported": 1.0,
+   "votes_of_similar_length": 685
+  },
+  {
+   "pairs": "mt_bench",
+   "bias": "per doubling",
+   "win_chance": 0.599,
+   "runs": 100,
+   "error_no_correction": 3.43,
+   "error_similar_length_only": 2.47,
+   "error_judgebias": 1.17,
+   "range_holds_truth": 0.97,
+   "bias_reported": 1.0,
+   "votes_of_similar_length": 685
+  },
+  {
+   "pairs": "mt_bench",
+   "bias": "any longer answer",
+   "win_chance": 0.599,
+   "runs": 100,
+   "error_no_correction": 2.23,
+   "error_similar_length_only": 2.59,
+   "error_judgebias": 1.24,
+   "range_holds_truth": null,
+   "bias_reported": 1.0,
+   "votes_of_similar_length": 685
+  },
+  {
+   "pairs": "arena_20000",
+   "bias": "none",
+   "win_chance": 0.5,
+   "runs": 12,
+   "error_no_correction": 2.93,
+   "error_similar_length_only": 3.78,
+   "error_judgebias": 2.94,
+   "range_holds_truth": 1.0,
+   "bias_reported": 0.0,
+   "votes_of_similar_length": 4668
+  },
+  {
+   "pairs": "arena_20000",
+   "bias": "per doubling",
+   "win_chance": 0.55,
+   "runs": 12,
+   "error_no_correction": 3.96,
+   "error_similar_length_only": 3.76,
+   "error_judgebias": 2.99,
+   "range_holds_truth": 1.0,
+   "bias_reported": 1.0,
+   "votes_of_similar_length": 4668
+  },
+  {
+   "pairs": "arena_20000",
+   "bias": "per doubling",
+   "win_chance": 0.599,
+   "runs": 12,
+   "error_no_correction": 5.61,
+   "error_similar_length_only": 3.76,
+   "error_judgebias": 3.01,
+   "range_holds_truth": 1.0,
+   "bias_reported": 1.0,
+   "votes_of_similar_length": 4668
+  },
+  {
+   "pairs": "arena_20000",
+   "bias": "any longer answer",
+   "win_chance": 0.599,
+   "runs": 12,
+   "error_no_correction": 4.5,
+   "error_similar_length_only": 3.91,
+   "error_judgebias": 3.08,
+   "range_holds_truth": null,
+   "bias_reported": 1.0,
+   "votes_of_similar_length": 4668
+  }
+ ]
+}
